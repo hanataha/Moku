@@ -4,7 +4,8 @@
   var DAILY_COUNT = 25;
   var TOPICS = {
     b: "基礎知識（学科）", p: "課題1 作業工程", d: "課題2 作業中の危険", g: "課題3 服装と保護具",
-    m: "課題4 寸法の検査", c: "課題5 作業前点検", s: "課題6 鋸入れ・欠点", e: "課題7 異常時の対応", r: "試験のルール"
+    m: "課題4 寸法の検査", c: "課題5 作業前点検", s: "課題6 鋸入れ・欠点", e: "課題7 異常時の対応", r: "試験のルール",
+    i: "第1章 日本の木材産業", j: "第1章 素材・製材品の規格（JAS）", w: "第2章 木材に関する知識", k: "第3章 製材機械", a: "第4章 製材作業"
   };
   var app = document.getElementById("app");
 
@@ -52,8 +53,8 @@
   function dailySet(date) {
     var r = rng("daily|" + date);
     var picked = [], used = {};
-    ["b", "p", "d", "g", "m", "c", "s", "e"].forEach(function (t) {
-      shuffle(Q.filter(function (q) { return q.t === t; }), r).slice(0, 2).forEach(function (q) { picked.push(q); used[q.id] = 1; });
+    ["b", "p", "d", "g", "m", "c", "s", "e", "i", "j", "w", "k", "a"].forEach(function (t) {
+      shuffle(Q.filter(function (q) { return q.t === t; }), r).slice(0, "ijwka".indexOf(t) >= 0 ? 1 : 2).forEach(function (q) { picked.push(q); used[q.id] = 1; });
     });
     shuffle(Q.filter(function (q) { return !used[q.id]; }), r).slice(0, DAILY_COUNT - picked.length).forEach(function (q) { picked.push(q); });
     return shuffle(picked, r);
@@ -63,6 +64,7 @@
     if (mode === "daily") { seed = "daily|" + d; list = dailySet(d); title = "今日のクイズ (" + d + ")"; }
     else if (mode === "random") { seed = "rand|" + Date.now() + Math.random(); list = shuffle(Q, rng(seed)).slice(0, DAILY_COUNT); title = "ランダム (New random set)"; }
     else if (mode === "topic") { seed = "topic|" + topic + "|" + Date.now(); list = shuffle(Q.filter(function (q) { return q.t === topic; }), rng(seed)).slice(0, DAILY_COUNT); title = TOPICS[topic]; }
+    else if (mode === "text") { seed = "txt|" + Date.now(); list = shuffle(Q.filter(function (q) { return q.s === "text"; }), rng(seed)).slice(0, DAILY_COUNT); title = "公式テキスト 参考問題（" + list.length + "問）"; }
     else if (mode === "official") { seed = "off|" + d; list = Q.filter(function (q) { return q.o; }); title = "公式サンプル ○×（10問）"; }
     else { seed = "rev|" + Date.now(); var m = missed(); list = shuffle(Q.filter(function (q) { return m[q.id]; }), rng(seed)).slice(0, 30); title = "まちがえた問題の復習 (Review my mistakes)"; }
     return { mode: mode, topic: topic || "", title: title, items: prepare(list, seed), done: false, hints: {} };
@@ -140,16 +142,23 @@
     s += "<div class='card'><button class='btn primary full' data-act='start' data-mode='daily'>今日のクイズ（" + DAILY_COUNT + "問）</button><p class='muted'>Today's set, same all day, changes tomorrow.</p>";
     s += "<button class='btn full' data-act='start' data-mode='random'>🔀 新しいランダム問題 (New random set)</button><div style='height:8px'></div>";
     s += "<button class='btn full' data-act='start' data-mode='official'>公式サンプル ○×（10問）</button><div style='height:8px'></div>";
+    s += "<button class='btn full' data-act='start' data-mode='text'>📕 公式テキストの参考問題（" + Q.filter(function (q) { return q.s === "text"; }).length + "問から25問）</button><div style='height:8px'></div>";
     s += "<button class='btn full' data-act='start' data-mode='review'" + (mcount ? "" : " disabled") + ">まちがえた問題を復習（" + mcount + "問）</button></div>";
     s += "<div class='card'><h3 style='margin-top:0'>テーマで選ぶ (Topic filter)</h3><select id='topicSel'>" +
       Object.keys(TOPICS).map(function (t) { return "<option value='" + t + "'>" + esc(TOPICS[t]) + "（" + Q.filter(function (q) { return q.t === t; }).length + "問）</option>"; }).join("") +
       "</select><div style='height:8px'></div><button class='btn full' data-act='starttopic'>このテーマで始める</button></div>";
-    s += "<p class='muted'>問題数：全" + Q.length + "問（公式サンプル10問 + 練習問題" + (Q.length - 10) + "問）。練習問題は本番の問題ではありません。Practice questions are not real exam questions.</p>";
+    var nT = Q.filter(function (q) { return q.s === "text"; }).length, nU = Q.filter(function (q) { return q.u; }).length;
+    s += "<p class='muted'>問題数：全" + Q.length + "問（公式サンプル10問 + 公式テキスト参考問題" + nT + "問 + 練習問題" + (Q.length - 10 - nT) + "問）。練習問題は本番の問題ではありません。Practice questions are not real exam questions.</p>";
+    s += "<p class='muted'>公式テキストの参考問題には答えが印刷されていません。答えは本文から考えたものです。「先生に確認」の" + nU + "問は、答えが確かではないので、先生に聞いてください。The book's review questions print no answers; ours come from the book text. The " + nU + " questions tagged 「先生に確認」 are uncertain: please check with your teacher.</p>";
     app.innerHTML = s;
   }
 
   function choiceLabel(it, i) { return it.q.k === "tf" ? it.choices[i] : String.fromCharCode(65 + i) + ". " + it.choices[i]; }
-  function badge(q) { return q.o ? "<span class='tag off'>公式サンプル</span>" : "<span class='tag'>練習問題 (practice, not real exam questions)</span>"; }
+  function badge(q) {
+    var b = q.o ? "<span class='tag off'>公式サンプル</span>" : q.s === "text" ? "<span class='tag txt'>公式テキスト</span>" : "<span class='tag'>練習問題 (practice, not real exam questions)</span>";
+    if (q.u) b += "<span class='tag warn'>⚠ 先生に確認 (check with teacher)</span>";
+    return b;
+  }
 
   function viewQuizRun() {
     var z = state.quiz, n = z.items.length;
