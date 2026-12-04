@@ -13,6 +13,7 @@
  *   a = 第4章 製材作業
  * T(question)  = wrap a question that is a 公式テキスト参考問題 (book review question)
  * U(question)  = wrap a question whose answer is not certain (shows 「先生に確認」)
+ * 公式テキスト answers are confirmed by the book's answer key (p.46 第6章 参考問題の回答).
  * TF(topic, question, englishHint, answer(true=○,false=×), explanationJP, explanationEN, official?)
  * MC(topic, question, englishHint, [CORRECT choice first, ...wrong choices], explanationJP, explanationEN)
  * ORD(topic, question, englishHint, [CORRECT order first, ...wrong orders], explanationJP, explanationEN)
@@ -433,7 +434,7 @@
   // ===== 教科書 第1章〜第4章 (added 2026-12-05) =====
   // T(...) = 公式テキストの「参考問題」(book review question; the book prints NO answers,
   //          so the answer is worked out from the book text).
-  // U(...) = answer not certain -> shows "先生に確認" tag.
+  // (All 公式テキスト answers below are confirmed by the book answer key, p.46.)
   // Plain MC/TF below = 練習問題 (our own practice, based on the book text).
   // Topics: i=第1章 日本の木材産業, j=第1章 規格(JAS), w=第2章 木材の知識, k=第3章 製材機械, a=第4章 製材作業
   // =====================================================================
@@ -447,37 +448,37 @@
     "製材品の81%は建築用材です。家具・建具用は1%です（p.2）。", "81% of sawn lumber goes to building use; furniture/joinery is only 1% (p.2).")),
   T(TF("j", "中（ちゅう）の素材（そざい）とは、径（けい）が14cm以上30cm未満の丸太です。", "A 「medium log」 has a diameter of 14 cm or more and under 30 cm.", true,
     "小＝14cm未満、中＝14cm以上30cm未満、大＝30cm以上（p.3）。", "Small <14 cm, medium 14–<30 cm, large ≥30 cm (p.3).")),
-  T(U(TF("j", "耳（みみ）すり材（ざい）とは、丸太（まるた）を半分（はんぶん）に割（わ）った材です。", "「Mimisuri-zai」 is a log split in half.", false,
-    "⚠ 本には「耳すり材」の説明がありません。p.23では、耳すり＝耳付き板から耳を落とすことです。「丸太を半分に割った材」のことではないと考えられます。答えは先生に確認してください。",
-    "⚠ The book does not define 耳すり材. On p.23, 耳すり = cutting the wane edges off an edged board; so it does not seem to mean 「a log split in half」. Best guess: ×. Please check with your teacher."))),
+  T(TF("j", "耳（みみ）すり材（ざい）とは、丸太（まるた）を半分（はんぶん）に割（わ）った材です。", "「Mimisuri-zai」 is a log split in half.", false,
+    "公式解答は×。p.23では、耳すり＝耳付き板から耳を落とすことで、「丸太を半分に割った材」ではありません。",
+    "Official answer: ×. On p.23, 耳すり = cutting the wane edges off an edged board, not splitting a log in half.")),
   T(TF("j", "腐（くさ）れ節（ぶし）とは、製材品（せいざいひん）の節に腐れをともなうものです。", "A rotten knot is a knot with rot in it.", true,
     "言葉の意味どおりです。節の測り方では「死節・腐れ節」は実測の2倍とみなします（p.4）。", "It means what the name says. In knot measuring, dead/rotten knots count as 2× their size (p.4).")),
   T(TF("j", "木口割（こぐちわ）れとは、木材の木口面（こぐちめん）にできる割れです。", "End split = a crack on the end-grain face.", true,
     "木口＝丸太や材の切り口の面です。", "Koguchi = the cut end face.")),
-  T(U(TF("j", "たる木は構造材（こうぞうざい）です。", "A rafter (taruki) is a structural member.", false,
-    "⚠ 本ではたる木は「羽柄材（小断面の製材品）」とされています（p.5）。構造用製材の説明とは別の分類です。答えは先生に確認してください。",
-    "⚠ The book lists rafters as 羽柄材 (small-section lumber, p.5), a different group from structural lumber. Best guess: ×. Please check with your teacher."))),
+  T(TF("j", "たる木は構造材（こうぞうざい）です。", "A rafter (taruki) is a structural member.", false,
+    "公式解答は×。たる木は「羽柄材（小断面の製材品）」です（p.5）。",
+    "Official answer: ×. Rafters are 羽柄材 (small-section lumber, p.5).")),
   T(TF("j", "造作用（ぞうさくよう）製材（せいざい）は、家などの建築材（けんちくざい）に使われます。", "Finishing (zōsaku) lumber is used as building material for houses.", true,
     "造作用製材は敷居・鴨居・壁など建築物の造作に使います（p.5）。", "Used for sills, lintels, walls and other interior finishing of buildings (p.5).")),
 
   // ----- 公式テキスト 参考問題: 第2章 木材に関する知識 (pp.11–12) -----
-  T(U(TF("w", "日本（にほん）の森林（しんりん）の90%が人工林（じんこうりん）です。", "90% of Japan's forest is planted forest.", false,
-    "⚠ 本に「90%」という数字はありません（人工林面積は1,020万ha、p.9）。一般に人工林は森林の約4割と言われます。答えは先生に確認してください。",
-    "⚠ The book gives no 90% figure (planted forest area is 10.2 million ha, p.9). Generally planted forest is said to be about 40% of forest. Best guess: ×. Please check with your teacher."))),
+  T(TF("w", "日本（にほん）の森林（しんりん）の90%が人工林（じんこうりん）です。", "90% of Japan's forest is planted forest.", false,
+    "公式解答は×。90%ではありません（人工林面積は1,020万ha、p.9）。",
+    "Official answer: ×. Not 90% (planted forest area is 10.2 million ha, p.9).")),
   T(TF("w", "すぎは日本（にほん）の主（おも）な樹種（じゅしゅ）の一つです。", "Sugi is one of Japan's main tree species.", true,
     "日本産針葉樹で人工林の蓄積が一番多いのがスギです（p.9）。", "Sugi has the largest planted-forest stock of Japan's conifers (p.9).")),
-  T(U(TF("w", "日本（にほん）では、針葉樹（しんようじゅ）が広葉樹（こうようじゅ）より多（おお）く製材（せいざい）されます。", "In Japan, more softwood than hardwood is sawn.", true,
-    "⚠ 本に数字はありませんが、針葉樹は柱・梁などの構造材に使われ（p.9）、国産の製材は針葉樹が中心です。答えは先生に確認してください。",
-    "⚠ The book gives no numbers, but conifers are used for posts and beams (p.9) and Japanese sawmilling is mostly softwood. Best guess: ○. Please check with your teacher."))),
+  T(TF("w", "日本（にほん）では、針葉樹（しんようじゅ）が広葉樹（こうようじゅ）より多（おお）く製材（せいざい）されます。", "In Japan, more softwood than hardwood is sawn.", true,
+    "公式解答は○。針葉樹は柱・梁などの構造材に使われ（p.9）、製材の中心です。",
+    "Official answer: ○. Conifers are used for posts and beams (p.9) and are the main sawn wood.")),
   T(TF("w", "木口面（こぐちめん）とは、木材（もくざい）の横断面（おうだんめん）です。", "The end face is the cross-section of wood.", true,
     "丸太を横に切った面が木口です（p.10）。", "A log cut crosswise gives the koguchi face (p.10).")),
   T(TF("w", "丸太（まるた）の木口で太いほうが末口（すえくち）です。", "The thicker end of a log is the 「suekuchi」.", false,
     "末口は細い方（梢側）、元口が太い方（根側）です（p.9）。", "Suekuchi is the thin (top) end; motokuchi is the thick (root) end (p.9).")),
   T(TF("w", "元口（もとくち）とは、丸太（まるた）の根側（ねがわ）の切り口です。", "Motokuchi is the cut end on the root side of a log.", true,
     "根側（太い方）の木口が元口です（p.9）。", "The root-side (thick) end is motokuchi (p.9).")),
-  T(U(TF("w", "木（き）の皮（かわ）を含（ふく）む製材品（せいざいひん）を心持（しんもち）ち材（ざい）といいます。", "Lumber that includes bark is called 「shinmochi」 lumber.", false,
-    "⚠ 本に心持ち材の定義はありません。一般に心持ち材は「樹心（髄）を含む材」で、樹皮を含む材ではありません。答えは先生に確認してください。",
-    "⚠ The book does not define shinmochi. In general it means lumber that contains the pith (heart), not bark. Best guess: ×. Please check with your teacher."))),
+  T(TF("w", "木（き）の皮（かわ）を含（ふく）む製材品（せいざいひん）を心持（しんもち）ち材（ざい）といいます。", "Lumber that includes bark is called 「shinmochi」 lumber.", false,
+    "公式解答は×。心持ち材は「樹心（髄）を含む材」で、樹皮を含む材ではありません。",
+    "Official answer: ×. Shinmochi lumber contains the pith (heart), not bark.")),
   T(TF("w", "丸太（まるた）を玉切（たまぎ）りしてできた面（めん）が柾目（まさめ）です。", "The face made by cross-cutting a log is the masame face.", false,
     "玉切りの面は木口です。柾目は樹心を通って縦に切った面です（p.10）。", "A cross-cut face is the end face. Masame is the face cut lengthwise through the pith (p.10).")),
   T(TF("w", "丸太（まるた）の外側（そとがわ）の色の薄（うす）い部分（ぶぶん）が辺材（へんざい）です。", "The pale outer part of a log is sapwood.", true,
@@ -486,21 +487,21 @@
     "含水率は全乾質量に対する水分の割合です（p.10）。", "Moisture content is water as a ratio of the oven-dry mass (p.10).")),
 
   // ----- 公式テキスト 参考問題: 第3章 製材機械に関する知識 (pp.17–18) -----
-  T(U(TF("k", "のこ刃（ば）に割（わ）れがあっても使（つか）えます。", "You can use a saw blade even if it has a crack.", false,
-    "⚠ 本に直接の答えはありませんが、点検で異常を見つけたらすぐ調整・修理します（Q55）。割れた刃は危険です。答えは先生に確認してください。",
-    "⚠ No direct answer in the book, but abnormalities found at inspection must be fixed at once (Q55). A cracked blade is dangerous. Best guess: ×. Please check with your teacher."))),
+  T(TF("k", "のこ刃（ば）に割（わ）れがあっても使（つか）えます。", "You can use a saw blade even if it has a crack.", false,
+    "公式解答は×。割れた刃は危険です。点検で異常を見つけたらすぐ調整・修理します（Q55）。",
+    "Official answer: ×. A cracked blade is dangerous; fix abnormalities found at inspection at once (Q55).")),
   T(TF("k", "丸（まる）のこは横（よこ）びきだけに使（つか）われます。", "Circular saws are used only for cross-cutting.", false,
     "リッパ・エジャなどの丸のこ盤は縦挽き（たてびき）にも使います（Q40）。", "Circular saws such as the ripper and edger also rip (cut along the grain) (Q40).")),
   T(TF("k", "ツインリッパ（ついんりっぱ）には丸のこが2枚ついています。", "A twin ripper has two circular saw blades.", true,
     "リッパは自動送りの縦挽き丸のこ盤で、ツインは2枚です（Q40）。", "The ripper is an auto-feed rip circular saw; the twin has two blades (Q40).")),
-  T(U(TF("k", "帯（おび）のこは主（おも）に縦（たて）びきに使（つか）われます。", "Band saws are mainly used for ripping (cutting along the grain).", true,
-    "⚠ 帯のこ盤は大割り・中割り・小割り（丸太や材を縦に挽く工程）に使われます（Q44, Q64–65）。「縦挽き」の言葉は本にはないので、答えは先生に確認してください。",
-    "⚠ Band saws are used for the big/medium/small breakdown of logs and boards (Q44, Q64–65). The word 「tatebiki」 is not in the book itself. Best guess: ○. Please check with your teacher."))),
+  T(TF("k", "帯（おび）のこは主（おも）に縦（たて）びきに使（つか）われます。", "Band saws are mainly used for ripping (cutting along the grain).", true,
+    "公式解答は○。帯のこ盤は大割り・中割り・小割り（丸太や材を縦に挽く工程）に使われます（Q44, Q64–65）。",
+    "Official answer: ○. Band saws do the big/medium/small breakdown, cutting along the grain (Q44, Q64–65).")),
   T(TF("k", "帯（おび）のこは安全（あんぜん）カバーをして使用（しよう）します。", "Use a band saw with its safety covers on.", true,
     "歯・のこ車・送りローラなどの覆いが必要です。外してはいけません（Q45–46）。", "Covers for the teeth, wheels and feed rollers are required; never remove them (Q45–46).")),
-  T(U(TF("k", "ツインバンドソー（ついんばんどそー）は同時（どうじ）に2か所（かしょ）を横（よこ）びきします。", "A twin band saw cuts two places at once, cross-cutting.", false,
-    "⚠ 本では、ツイン帯のこ盤は左右勝手違いの2台を向かい合わせた機械です（Q44）。「同時に2か所を横挽き」とは書かれていません（同時に平行2か所を挽くのはツイン丸のこ盤）。答えは先生に確認してください。",
-    "⚠ In the book the twin band saw is two left-/right-handed machines set face to face (Q44); it does not say 「cuts two places at once, cross-cutting」 (that description fits the twin circular saw). Best guess: ×. Please check with your teacher."))),
+  T(TF("k", "ツインバンドソー（ついんばんどそー）は同時（どうじ）に2か所（かしょ）を横（よこ）びきします。", "A twin band saw cuts two places at once, cross-cutting.", false,
+    "公式解答は×。ツイン帯のこ盤は左右勝手違いの2台を向かい合わせた機械です（Q44）。",
+    "Official answer: ×. The twin band saw is two left-/right-handed machines facing each other (Q44).")),
   T(TF("k", "かんな刃（ば）の接触（せっしょく）予防（よぼう）装置（そうち）は外（はず）して使（つか）います。", "Remove the blade-contact guard when using the planer.", false,
     "安全装置は取り外してはいけません（Q42, Q46）。", "Safety devices must never be removed (Q42, Q46).")),
   T(TF("k", "プレーナ（ぷれーな）は製材品（せいざいひん）の仕上（しあ）げ加工（かこう）に使（つか）われます。", "A planer is used for finishing sawn lumber.", true,
@@ -515,14 +516,14 @@
   // ----- 公式テキスト 参考問題: 第4章 作業前点検・製材前工程 (pp.21–23) -----
   T(TF("a", "ごみがあったが、そのまま機械（きかい）を動（うご）かしました。", "There was debris, but I started the machine anyway.", false,
     "作業前には異物の有無を確認し、取り除いてから動かします（課題5・Q55）。", "Check for foreign objects before work and remove them first (Task 5, Q55).")),
-  T(U(TF("a", "始業前（しぎょうまえ）に、その日（ひ）の作業内容（さぎょうないよう）を上司（じょうし）と確認（かくにん）します。", "Before starting, confirm the day's work with your boss.", true,
-    "⚠ 本のこのページに直接の説明はありません。作業前の確認として一般的なので○と考えます。答えは先生に確認してください。",
-    "⚠ The pages we have do not explain this directly. It is normal pre-work practice, so best guess: ○. Please check with your teacher."))),
+  T(TF("a", "始業前（しぎょうまえ）に、その日（ひ）の作業内容（さぎょうないよう）を上司（じょうし）と確認（かくにん）します。", "Before starting, confirm the day's work with your boss.", true,
+    "公式解答は○。作業を始める前に、その日の作業内容を上司と確認します。",
+    "Official answer: ○. Confirm the day's work with your boss before starting.")),
   T(TF("a", "毎日（まいにち）の製材作業（せいざいさぎょう）を始（はじ）める前（まえ）に、注油箇所（ちゅうゆかしょ）に油（あぶら）をさします。", "Before starting the day's sawing, oil the lubrication points.", true,
     "大割り作業例の①に「始業点検・清掃・注油箇所への注油」があります（Q66）。", "Step 1 of the big-breakdown example is start-up check, cleaning and oiling the lubrication points (Q66).")),
-  T(U(TF("a", "丸太（まるた）はトラックで運（はこ）ばれます。", "Logs are carried by truck.", true,
-    "⚠ 本に運搬の方法の説明はありません。国産丸太は林地から運ばれてくるので○と考えます。答えは先生に確認してください。",
-    "⚠ The book does not describe transport. Logs come from the forest, so best guess: ○. Please check with your teacher."))),
+  T(TF("a", "丸太（まるた）はトラックで運（はこ）ばれます。", "Logs are carried by truck.", true,
+    "公式解答は○。丸太は林地などからトラックで運ばれてきます。",
+    "Official answer: ○. Logs arrive by truck.")),
   T(TF("a", "丸太（まるた）の貯木場（ちょぼくじょう）には水面（すいめん）と陸上（りくじょう）があります。", "Log yards can be on the water or on land.", true,
     "水面貯木と陸上貯木があり、多くの工場は陸上です（Q57）。", "There are water and land storage; most mills use land (Q57).")),
   T(TF("a", "丸太（まるた）を積（つ）み上（あ）げたものを「はい積（づ）み」といいます。", "A piled-up stack of logs is called haizumi.", true,
@@ -770,6 +771,11 @@
   MC("a", "上下（じょうげ）セリ装置（そうち）の調整（ちょうせい）では、何（なに）を同（おな）じにしますか。", "In adjusting the upper/lower guides, what is made equal?", ["左右の鋸セリと帯のこの間隔", "のこ屑の量", "のこ車の色", "送り速度"],
     "左右の鋸セリと帯のこの間隔を同じにします（Q66）。", "Make the left/right guide-to-blade gap equal (Q66)."),
   MC("a", "帯（おび）のこをのこ車に掛（か）けるとき、気（き）をつけることはどれですか。", "While mounting the band saw blade, what to watch?", ["歯先をテーブルやフレームで傷めない", "歯先をわざと当てる", "カバーを外したままにする", "緊張を最大にする"],
-    "歯先を傷めないように保護します（Q63, Q66）。", "Protect the tooth tips from the table/frame (Q63, Q66).")
+    "歯先を傷めないように保護します（Q63, Q66）。", "Protect the tooth tips from the table/frame (Q63, Q66)."),
+  // ----- 公式テキスト 参考問題 (added after the answer key, p.46) -----
+  T(TF("k", "製材用（せいざいよう）の帯（おび）のこの幅（はば）は50mm以下（いか）です。", "A sawmill band saw blade is 50 mm wide or less.", false,
+    "公式解答（p.46）は×です。本文に幅の数字はありません。", "The book's answer key (p.46) says ×. The text gives no width figure.")),
+  T(TF("a", "のこの状態（じょうたい）は1年（ねん）に1度（ど）確認（かくにん）します。", "The saw's condition is checked once a year.", false,
+    "公式解答（p.46）は×。のこなどの安全点検は作業者が作業前に行います（Q55）。1年ごとなのは機械の定期点検です（Q56）。", "Answer key (p.46): ×. The operator does safety checks before work (Q55); the yearly one is the machine's periodic inspection (Q56)."))
   ];
 })();

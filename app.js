@@ -147,9 +147,9 @@
     s += "<div class='card'><h3 style='margin-top:0'>テーマで選ぶ (Topic filter)</h3><select id='topicSel'>" +
       Object.keys(TOPICS).map(function (t) { return "<option value='" + t + "'>" + esc(TOPICS[t]) + "（" + Q.filter(function (q) { return q.t === t; }).length + "問）</option>"; }).join("") +
       "</select><div style='height:8px'></div><button class='btn full' data-act='starttopic'>このテーマで始める</button></div>";
-    var nT = Q.filter(function (q) { return q.s === "text"; }).length, nU = Q.filter(function (q) { return q.u; }).length;
+    var nT = Q.filter(function (q) { return q.s === "text"; }).length;
     s += "<p class='muted'>問題数：全" + Q.length + "問（公式サンプル10問 + 公式テキスト参考問題" + nT + "問 + 練習問題" + (Q.length - 10 - nT) + "問）。練習問題は本番の問題ではありません。Practice questions are not real exam questions.</p>";
-    s += "<p class='muted'>公式テキストの参考問題には答えが印刷されていません。答えは本文から考えたものです。「先生に確認」の" + nU + "問は、答えが確かではないので、先生に聞いてください。The book's review questions print no answers; ours come from the book text. The " + nU + " questions tagged 「先生に確認」 are uncertain: please check with your teacher.</p>";
+    s += "<p class='muted'>公式テキストの参考問題の答えは、教科書の解答（p.46）で確認済みです。Answers to the book's review questions are confirmed by the book's answer key (p.46).</p>";
     app.innerHTML = s;
   }
 
@@ -210,7 +210,7 @@
       s += "<div>" + (ok ? "<span class='okt'>✔ 正解</span>" : "<span class='ngt'>✘ まちがい</span>") + "</div>";
       s += "<div>あなたの答え：" + (it.pick === null ? "（なし / none）" : esc(choiceLabel(it, it.pick))) + "</div>";
       s += "<div>正しい答え：<b>" + esc(choiceLabel(it, it.correct)) + "</b></div>";
-      s += "<div class='exp'>" + esc(q.e) + "<div class='muted'>" + esc(q.ee) + "</div></div></div>";
+      s += "<div class='exp'>" + esc(q.e) + "<div class='muted'>" + esc(q.ee) + "</div>" + (q.s === "text" ? "<div class='muted'>✔ 教科書の解答（p.46）で確認済み / confirmed by the book's answer key</div>" : "") + "</div></div>";
     });
     s += "<button class='btn full' data-act='go' data-view='home'>ホームへ</button>";
     app.innerHTML = s;

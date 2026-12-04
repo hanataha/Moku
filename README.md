@@ -13,7 +13,7 @@ Live: https://hanataha.github.io/Moku/
 
 Question labels:
 - 「公式サンプル」: from the official sample sheet (10 questions).
-- 「公式テキスト」: the review questions (参考問題) printed in the textbook (chapters 1–4). The book prints no answers, so these answers are worked out from the book text.
+- 「公式テキスト」: the review questions (参考問題) printed in the textbook (chapters 1–4). Answers are confirmed by the book's answer key (p.46).
 - 「⚠ 先生に確認」: the answer is not certain. Please check with your teacher.
 - 「練習問題」: our own practice questions based on the textbook. Not real exam questions.
 
