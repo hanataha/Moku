@@ -101,7 +101,7 @@
     if (mcount) s += "<div style='height:8px'></div><button class='btn full' data-act='start' data-mode='review'>まちがえた問題を復習（" + mcount + "問）</button>";
     s += "</div>";
     s += "<div class='stats'><div class='stat'>連続（れんぞく）<b>" + streak() + " 日</b><span class='muted'>streak</span></div><div class='stat'>クイズ回数<b>" + h.length + "</b><span class='muted'>quizzes done</span></div></div>";
-    s += "<div class='card'><h3 style='margin-top:0'>📖 第1章マンガ</h3><p class='muted'>モクとハリと、教科書の第1章「日本の木材産業」をマンガで勉強しよう（29ページ）。<br>Study Chapter 1 as a manga with Moku and Hari (29 pages).</p><a class='btn primary full' href='manga.html'>マンガを読む ▶</a></div>";
+    s += "<div class='card'><h3 style='margin-top:0'>📖 マンガで勉強</h3><p class='muted'>モクとハリと、教科書をマンガで勉強しよう。<br>第1章「日本の木材産業」（29ページ）・第2章「木材に関する知識」（20ページ）<br>Study Chapters 1 and 2 as manga with Moku and Hari.</p><a class='btn primary full' href='manga.html#ch1' style='margin-bottom:8px'>第1章を読む ▶</a><a class='btn primary full' href='manga.html#ch2'>第2章を読む ▶</a></div>";
     s += "<div class='card'><h3 style='margin-top:0'>試験のルール</h3><ul class='terms'><li>試験監督者の指示に従う。</li><li>目で確認するときは、指でさして声に出す（指差し確認）。</li><li>課題が終わったら、手を上げて「おわりました」。</li></ul>" +
       "<button class='btn full' data-act='go' data-view='learn'>📘 7つの課題を学ぶ</button></div>";
     app.innerHTML = s;

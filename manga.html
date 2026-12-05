@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f5d3a">
-<title>第1章マンガ｜日本の木材産業 — 木材加工 初級</title>
+<title>マンガで勉強｜木材加工 初級</title>
 <link rel="stylesheet" href="style.css">
 <style>
   .manga-wrap{max-width:720px;margin:0 auto;padding:12px 0 96px}
   .manga-intro{padding:0 12px}
   .page{display:block;width:100%;height:auto;background:#1a1a1a;margin:0 0 10px}
   .pagenav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 16px}
+  .chpick{display:flex;gap:8px;padding:4px 12px 12px}
+  .chpick a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
+  .chpick a.on{background:#2f5d3a;border-color:#2f5d3a;color:#fff}
   .pagenav a{min-width:44px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
 </style>
 </head>
@@ -19,10 +22,14 @@
   <div class="brand">🌲 木材加工 初級 <span>Study &amp; Daily Quiz</span></div>
 </header>
 <main class="manga-wrap">
+  <div class="chpick" id="chpick">
+    <a href="#ch1" data-ch="1">第1章</a>
+    <a href="#ch2" data-ch="2">第2章</a>
+  </div>
   <div class="manga-intro">
-    <h1>第1章マンガ「日本の木材産業」</h1>
-    <p>モクとハリといっしょに、教科書の第1章をマンガで勉強しよう。全部で 29 ページです。下にスクロールして読んでね。</p>
-    <p class="muted">Chapter 1 manga: Japan’s wood industry. 29 pages. Scroll down to read. Exam: 2026年12月10日.</p>
+    <h1 id="mtitle"></h1>
+    <p id="mjp"></p>
+    <p class="muted" id="men"></p>
     <p><a class="btn" href="index.html">← ホームにもどる</a></p>
   </div>
   <div id="pages"></div>
@@ -41,16 +48,37 @@
 </nav>
 <script>
 (function () {
-  var el = document.getElementById("pages");
-  var html = "";
-  for (var i = 1; i <= 29; i++) {
-    var n = (i < 10 ? "0" : "") + i;
-    html += '<picture id="p' + n + '">' +
-      '<source type="image/webp" srcset="manga/p' + n + '.webp">' +
-      '<img class="page" src="manga/p' + n + '.jpg" width="1080" height="1920" alt="第1章マンガ ' + i + ' / 29 ページ" loading="' + (i <= 2 ? "eager" : "lazy") + '">' +
-      "</picture>";
+  var CH = {
+    "1": { dir: "manga/", n: 29, title: "第1章マンガ「日本の木材産業」",
+           jp: "モクとハリといっしょに、教科書の第1章をマンガで勉強しよう。全部で 29 ページです。下にスクロールして読んでね。",
+           en: "Chapter 1 manga: Japan’s wood industry. 29 pages. Scroll down to read. Exam: 2026年12月10日." },
+    "2": { dir: "manga/ch2/", n: 20, title: "第2章マンガ「木材に関する知識」",
+           jp: "針葉樹と広葉樹、末口と元口、柾目と板目、含水率など、第2章をマンガで勉強しよう。全部で 20 ページです。",
+           en: "Chapter 2 manga: knowledge about wood (species, log ends, grain, moisture content). 20 pages. Exam: 2026年12月10日." }
+  };
+  function current() {
+    var m = /ch=?(\d)/.exec(location.hash + location.search);
+    return (m && CH[m[1]]) ? m[1] : "1";
   }
-  el.innerHTML = html;
+  function show() {
+    var k = current(), c = CH[k], html = "";
+    for (var i = 1; i <= c.n; i++) {
+      var n = (i < 10 ? "0" : "") + i;
+      html += '<picture id="p' + n + '">' +
+        '<source type="image/webp" srcset="' + c.dir + 'p' + n + '.webp">' +
+        '<img class="page" src="' + c.dir + 'p' + n + '.jpg" width="1080" height="1920" alt="第' + k + '章マンガ ' + i + ' / ' + c.n + ' ページ" loading="' + (i <= 2 ? "eager" : "lazy") + '">' +
+        "</picture>";
+    }
+    document.getElementById("pages").innerHTML = html;
+    document.getElementById("mtitle").textContent = c.title;
+    document.getElementById("mjp").textContent = c.jp;
+    document.getElementById("men").textContent = c.en;
+    document.title = c.title + "｜木材加工 初級";
+    var as = document.querySelectorAll("#chpick a");
+    for (var j = 0; j < as.length; j++) as[j].className = as[j].getAttribute("data-ch") === k ? "on" : "";
+  }
+  window.addEventListener("hashchange", function () { show(); window.scrollTo(0, 0); });
+  show();
 })();
 </script>
 </body>
