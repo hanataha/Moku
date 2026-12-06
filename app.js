@@ -5,7 +5,8 @@
   var TOPICS = {
     b: "基礎知識（学科）", p: "課題1 作業工程", d: "課題2 作業中の危険", g: "課題3 服装と保護具",
     m: "課題4 寸法の検査", c: "課題5 作業前点検", s: "課題6 鋸入れ・欠点", e: "課題7 異常時の対応", r: "試験のルール",
-    i: "第1章 日本の木材産業", j: "第1章 素材・製材品の規格（JAS）", w: "第2章 木材に関する知識", k: "第3章 製材機械", a: "第4章 製材作業"
+    i: "第1章 日本の木材産業", j: "第1章 素材・製材品の規格（JAS）", w: "第2章 木材に関する知識", k: "第3章 製材機械", a: "第4章 製材作業（点検・前工程）",
+    q: "第4章 製材工程・木取り", h: "第4章 乾燥・検査・その他", f: "第5章 安全衛生", z: "巻末 機械製材作業の流れ"
   };
   var app = document.getElementById("app");
 
@@ -53,8 +54,9 @@
   function dailySet(date) {
     var r = rng("daily|" + date);
     var picked = [], used = {};
-    ["b", "p", "d", "g", "m", "c", "s", "e", "i", "j", "w", "k", "a"].forEach(function (t) {
-      shuffle(Q.filter(function (q) { return q.t === t; }), r).slice(0, "ijwka".indexOf(t) >= 0 ? 1 : 2).forEach(function (q) { picked.push(q); used[q.id] = 1; });
+    var PER = { b: 1, p: 2, d: 2, g: 2, m: 2, c: 2, s: 2, e: 2, i: 1, j: 1, w: 1, k: 1, a: 1, q: 1, h: 1, f: 2, z: 1 };
+    Object.keys(PER).forEach(function (t) {
+      shuffle(Q.filter(function (q) { return q.t === t; }), r).slice(0, PER[t]).forEach(function (q) { picked.push(q); used[q.id] = 1; });
     });
     shuffle(Q.filter(function (q) { return !used[q.id]; }), r).slice(0, DAILY_COUNT - picked.length).forEach(function (q) { picked.push(q); });
     return shuffle(picked, r);
